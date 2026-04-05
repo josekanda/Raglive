@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Climacool — Assistance Technique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy:      oklch(24% 0.07 242);
+      --navy-mid:  oklch(32% 0.08 242);
+      --copper:    oklch(62% 0.14 52);
+      --copper-lt: oklch(92% 0.05 52);
+      --bg:        oklch(97% 0.008 80);
+      --surface:   oklch(99.5% 0.003 80);
+      --text:      oklch(20% 0.05 242);
+      --text-2:    oklch(48% 0.04 242);
+      --text-3:    oklch(70% 0.025 242);
+      --border:    oklch(90% 0.015 242);
+      --shadow:    oklch(80% 0.02 242 / 0.3);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      grid-template-rows: 100vh;
+    }
+
+    /* ─── Sidebar ─────────────────────────────── */
+    aside {
+      background: var(--navy);
+      display: flex;
+      flex-direction: column;
+      padding: clamp(24px, 4vw, 40px) 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    aside::before {
+      content: '';
+      position: absolute;
+      bottom: -60px;
+      right: -60px;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: oklch(32% 0.09 242);
+      pointer-events: none;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 40px;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      background: var(--copper);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: 'Fraunces', serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: white;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-tag {
+      font-size: 10px;
+      font-weight: 300;
+      color: oklch(75% 0.04 242);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .sidebar-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: oklch(55% 0.04 242);
+      margin-bottom: 10px;
+    }
+
+    .quick-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 32px;
+    }
+
+    .quick-btn {
+      background: none;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-family: inherit;
+      color: oklch(82% 0.03 242);
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s, color 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .quick-btn:hover {
+      background: oklch(32% 0.06 242);
+      color: white;
+    }
+
+    .quick-icon {
+      font-size: 15px;
+      width: 20px;
+      text-align: center;
+    }
+
+    .sidebar-divider {
+      height: 1px;
+      background: oklch(34% 0.05 242);
+      margin: 8px 0 24px;
+    }
+
+    .status-badge {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: oklch(65% 0.04 242);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      background: oklch(72% 0.18 152);
+      border-radius: 50%;
+      animation: pulse 2.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.4; }
+    }
+
+    /* ─── Main chat area ──────────────────────── */
+    main {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .chat-header {
+      padding: 20px 32px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chat-header-title {
+      font-family: 'Fraunces', serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+
+    .chat-header-sub {
+      font-size: 12px;
+      color: var(--text-3);
+      margin-top: 2px;
+    }
+
+    #reset-btn {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-family: inherit;
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all 0.15s;
+      letter-spacing: 0.01em;
+    }
+
+    #reset-btn:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+
+    /* ─── Messages ────────────────────────────── */
+    #chat-container {
+      flex: 1;
+      overflow-y: auto;
+      padding: clamp(20px, 4vw, 40px) clamp(20px, 5vw, 48px);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      scroll-behavior: smooth;
+    }
+
+    #chat-container::-webkit-scrollbar { width: 4px; }
+    #chat-container::-webkit-scrollbar-track { background: transparent; }
+    #chat-container::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+    .welcome {
+      margin: auto;
+      max-width: 480px;
+      text-align: center;
+      padding: 40px 0;
+    }
+
+    .welcome-icon {
+      width: 56px;
+      height: 56px;
+      background: var(--copper-lt);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin: 0 auto 24px;
+    }
+
+    .welcome h2 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(22px, 3vw, 28px);
+      font-weight: 600;
+      color: var(--navy);
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .welcome p {
+      font-size: 14px;
+      color: var(--text-2);
+      line-height: 1.7;
+    }
+
+    .welcome-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 28px;
+    }
+
+    .chip {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 8px 16px;
+      font-size: 13px;
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+
+    .chip:hover {
+      border-color: var(--copper);
+      color: var(--copper);
+      background: var(--copper-lt);
+    }
+
+    .message {
+      display: flex;
+      gap: 12px;
+      max-width: 700px;
+      animation: msgIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes msgIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .message.user {
+      align-self: flex-end;
+      flex-direction: row-reverse;
+    }
+
+    .message.bot {
+      align-self: flex-start;
+    }
+
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .message.user .avatar {
+      background: var(--navy);
+      color: white;
+    }
+
+    .message.bot .avatar {
+      background: var(--copper-lt);
+      color: var(--copper);
+    }
+
+    .bubble {
+      padding: 12px 18px;
+      border-radius: 16px;
+      font-size: 14px;
+      line-height: 1.7;
+      max-width: 620px;
+      white-space: pre-wrap;
+    }
+
+    .message.user .bubble {
+      background: var(--navy);
+      color: white;
+      border-bottom-right-radius: 4px;
+    }
+
+    .message.bot .bubble {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+    }
+
+    /* Typing dots */
+    .typing-dots {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+      padding: 16px 18px;
+    }
+
+    .typing-dots span {
+      width: 6px;
+      height: 6px;
+      background: var(--text-3);
+      border-radius: 50%;
+      animation: dot 1.2s ease-in-out infinite;
+    }
+
+    .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes dot {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+      40%            { transform: translateY(-5px); opacity: 1; }
+    }
+
+    /* ─── Input area ──────────────────────────── */
+    #input-area {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 16px 32px 20px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+      background: white;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 10px 10px 18px;
+      transition: border-color 0.2s;
+    }
+
+    .input-row:focus-within {
+      border-color: var(--copper);
+    }
+
+    #user-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text);
+      resize: none;
+      max-height: 120px;
+      line-height: 1.6;
+      background: transparent;
+    }
+
+    #user-input::placeholder { color: var(--text-3); }
+
+    #send-btn {
+      background: var(--navy);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    #send-btn:hover:not(:disabled) {
+      background: var(--navy-mid);
+      transform: scale(1.05);
+    }
+
+    #send-btn:disabled {
+      background: var(--border);
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    #send-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .input-hint {
+      font-size: 11px;
+      color: var(--text-3);
+      margin-top: 8px;
+      padding-left: 4px;
+    }
+
+    /* ─── Responsive ──────────────────────────── */
+    @media (max-width: 680px) {
+      body { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+      aside { padding: 16px 20px; flex-direction: row; align-items: center; }
+      aside::before { display: none; }
+      .quick-actions, .sidebar-divider, .status-badge, .sidebar-label { display: none; }
+      .brand { margin-bottom: 0; }
+      main { min-height: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<aside>
+  <div class="brand">
+    <div class="brand-mark">🔧</div>
+    <div>
+      <div class="brand-name">Climacool</div>
+      <div class="brand-tag">Support technique</div>
+    </div>
+  </div>
+
+  <div class="sidebar-label">Questions fréquentes</div>
+  <div class="quick-actions">
+    <button class="quick-btn" data-msg="Ma chaudière ne chauffe plus, que faire ?">
+      <span class="quick-icon">🔥</span> Chaudière en panne
+    </button>
+    <button class="quick-btn" data-msg="J'ai une fuite d'eau, comment réagir ?">
+      <span class="quick-icon">💧</span> Fuite d'eau
+    </button>
+    <button class="quick-btn" data-msg="Quels sont vos tarifs d'intervention ?">
+      <span class="quick-icon">💶</span> Tarifs & devis
+    </button>
+    <button class="quick-btn" data-msg="Je veux prendre rendez-vous pour une intervention.">
+      <span class="quick-icon">📅</span> Rendez-vous
+    </button>
+    <button class="quick-btn" data-msg="Quels sont les conseils d'entretien de ma chaudière ?">
+      <span class="quick-icon">🛠️</span> Entretien préventif
+    </button>
+    <button class="quick-btn" data-msg="C'est une urgence, j'ai besoin d'aide immédiatement.">
+      <span class="quick-icon">🚨</span> Urgence
+    </button>
+  </div>
+
+  <div class="sidebar-divider"></div>
+
+  <div class="status-badge">
+    <div class="status-dot"></div>
+    Assistant disponible 24h/24
+  </div>
+</aside>
+
+<!-- Main -->
+<main>
+  <div class="chat-header">
+    <div>
+      <div class="chat-header-title">Assistance Technique</div>
+      <div class="chat-header-sub">Chaudières · Plomberie · Interventions</div>
+    </div>
+    <button id="reset-btn">Nouvelle conversation</button>
+  </div>
+
+  <div id="chat-container">
+    <div class="welcome" id="welcome">
+      <div class="welcome-icon">🔧</div>
+      <h2>Bonjour, comment puis-je vous aider ?</h2>
+      <p>Posez votre question sur une panne, un tarif,<br>une intervention ou une urgence.</p>
+      <div class="welcome-chips">
+        <button class="chip" data-msg="Ma chaudière ne s'allume plus.">Chaudière en panne</button>
+        <button class="chip" data-msg="J'ai une fuite d'eau visible.">Fuite d'eau</button>
+        <button class="chip" data-msg="Quels sont vos tarifs ?">Tarifs</button>
+        <button class="chip" data-msg="Je voudrais prendre rendez-vous.">Rendez-vous</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="input-area">
+    <div class="input-row">
+      <textarea id="user-input" rows="1" placeholder="Décrivez votre problème ou posez une question…"></textarea>
+      <button id="send-btn" title="Envoyer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </button>
+    </div>
+    <div class="input-hint">Entrée pour envoyer · Maj+Entrée pour un saut de ligne</div>
+  </div>
+</main>
+
+<script>
+  const chatContainer = document.getElementById('chat-container');
+  const userInput     = document.getElementById('user-input');
+  const sendBtn       = document.getElementById('send-btn');
+  const resetBtn      = document.getElementById('reset-btn');
+  const welcome       = document.getElementById('welcome');
+
+  function hideWelcome() {
+    if (welcome && welcome.style.display !== 'none') {
+      welcome.style.display = 'none';
+    }
+  }
+
+  function addMessage(role, text) {
+    hideWelcome();
+    const msg = document.createElement('div');
+    msg.className = `message ${role}`;
+
+    const avatar = document.createElement('div');
+    avatar.className = 'avatar';
+    avatar.textContent = role === 'user' ? '👤' : '🔧';
+
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    bubble.textContent = text;
+
+    msg.appendChild(avatar);
+    msg.appendChild(bubble);
+    chatContainer.appendChild(msg);
+    chatContainer.scrollTop = chatContainer.scrollHeight;
+    return bubble;
+  }
+
+  function addTyping() {
+    hideWelcome();
+    const msg = document.createElement('div');
+    msg.className = 'message bot';
+    msg.id = 'typing-indicator';
+
+    const avatar = document.createElement('div');
+    avatar.className = 'avatar';
+    avatar.textContent = '🔧';
+
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    bubble.innerHTML = '<div class="typing-dots"><span></span><span></span><span></span></div>';
+
+    msg.appendChild(avatar);
+    msg.appendChild(bubble);
+    chatContainer.appendChild(msg);
+    chatContainer.scrollTop = chatContainer.scrollHeight;
+  }
+
+  function removeTyping() {
+    const el = document.getElementById('typing-indicator');
+    if (el) el.remove();
+  }
+
+  async function sendMessage(text) {
+    text = text || userInput.value.trim();
+    if (!text) return;
+
+    addMessage('user', text);
+    userInput.value = '';
+    userInput.style.height = 'auto';
+    sendBtn.disabled = true;
+    addTyping();
+
+    try {
+      const res = await fetch('/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text })
+      });
+      const data = await res.json();
+      removeTyping();
+      addMessage('bot', data.answer);
+    } catch (e) {
+      removeTyping();
+      addMessage('bot', 'Erreur de connexion. Vérifiez que le serveur est démarré.');
+    }
+
+    sendBtn.disabled = false;
+    userInput.focus();
+  }
+
+  sendBtn.addEventListener('click', () => sendMessage());
+
+  userInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage();
+    }
+  });
+
+  userInput.addEventListener('input', () => {
+    userInput.style.height = 'auto';
+    userInput.style.height = userInput.scrollHeight + 'px';
+  });
+
+  // Quick action buttons (sidebar + chips)
+  document.querySelectorAll('[data-msg]').forEach(btn => {
+    btn.addEventListener('click', () => sendMessage(btn.dataset.msg));
+  });
+
+  resetBtn.addEventListener('click', async () => {
+    await fetch('/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: '', reset: true })
+    });
+    chatContainer.innerHTML = '';
+    const welcomeClone = welcome.cloneNode(true);
+    welcomeClone.id = 'welcome';
+    welcomeClone.style.display = '';
+    chatContainer.appendChild(welcomeClone);
+    // Re-bind chip events
+    welcomeClone.querySelectorAll('[data-msg]').forEach(btn => {
+      btn.addEventListener('click', () => sendMessage(btn.dataset.msg));
+    });
+  });
+</script>
+</body>
+</html>
